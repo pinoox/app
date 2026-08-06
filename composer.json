@@ -1,5 +1,6 @@
 {
   "name": "pinoox/app",
+  "version": "1.4.0",
   "description": "Single-app Pinoox project — root app layout with pinx CLI",
   "type": "project",
   "license": "MIT",
