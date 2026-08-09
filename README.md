@@ -53,7 +53,7 @@ my-shop/
 ├── app.php              ← package name & pinx settings
 ├── Controller/ Model/ routes/ theme/
 ├── resource/            ← app icon & static assets (default icon included)
-├── platform/            ← local host + deploy layer (excluded from .pinx build)
+├── platform/            ← local host + deploy layer (excluded from .pinx unless include)
 │   ├── apps.config.php
 │   ├── app-router.config.php
 │   ├── domain.config.php
@@ -72,7 +72,7 @@ my-shop/
 | **Project deploy + dev host** | `platform/` | `apps.config.php`, `app-router.config.php`, `domain.config.php`, `launcher/` |
 | **Your app** | `config/` | `app.config.php`, `query_route.config.php`, custom `*.config.php` |
 
-`platform/` is **not** included in `pinx build` output — it is only for local development and routing on a single-app checkout. Production installs use the full Pinoox platform's own config.
+`platform/` and `storage/` are **not** included in `pinx build` output unless you add them to `build.include`. They are only for local development; production installs use the host Pinoox platform's own config and storage.
 
 `PINOOX_PROJECT_CONFIG_PATH=platform` in `.env` points pincore at this folder (default when `platform/` exists).
 
@@ -82,11 +82,12 @@ my-shop/
 2. Upload the `.pinx` file to a full Pinoox installation
 3. Install via **Manager → Applications**
 
-`pinx build` packages your app for installation on a full Pinoox platform. It applies **system defaults** automatically (excludes `vendor/`, `bin/`, `.env`, dev tooling, …) and bundles **only** third-party Composer requires when present. Override in `app.php` only when needed:
+`pinx build` packages your app for installation on a full Pinoox platform. It applies **system defaults** automatically (excludes `platform/`, `storage/`, `vendor/`, `bin/`, `.env`, dev tooling, …) and bundles **only** Composer `require` packages when present — never `require-dev` or `pinoox/pincore`. Override in `app.php` only when needed:
 
 ```php
 'build' => [
     'exclude' => ['my-private-notes/'],  // extra paths only
+    'include' => ['platform'],           // opt in to ship platform/ or storage/
     'composer' => false,                 // opt out of composer bundling
 ],
 ```
