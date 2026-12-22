@@ -3,7 +3,9 @@
 /**
  * Boot via pincore (standalone single-app host).
  */
-$projectRoot = dirname(__DIR__, 2);
+$projectRoot = rtrim(str_replace('\\', '/', dirname(__DIR__, 2)), '/');
+defined('PINOOX_BASE_PATH') || define('PINOOX_BASE_PATH', $projectRoot);
+
 $corePathResolver = __DIR__ . '/core-path.php';
 
 if (is_file($corePathResolver)) {
