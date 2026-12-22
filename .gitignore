@@ -1,6 +1,6 @@
 /vendor/
 /.pinx-build/
-/node_modules/
+node_modules/
 /storage/*
 !/storage/.gitkeep
 /pinker/
